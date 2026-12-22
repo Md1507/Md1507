@@ -34,6 +34,10 @@
 <a id="contact" name="contact"></a>
 <p align="center">
   <a href="https://www.linkedin.com/in/md15072005/"><img src="./assets/p5-contact-linkedin.svg" width="30%" alt="LinkedIn" /></a>
-  <a href="mailto:minhdung15072000@gmail.com"><img src="./assets/p5-contact-email.svg" width="30%" alt="Email Contact" /></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=minhdung15072000%40gmail.com" title="Compose an email in Gmail"><img src="./assets/p5-contact-email.svg" width="30%" alt="Email Contact — Open Gmail" /></a>
   <a href="https://github.com/Md1507"><img src="./assets/p5-contact-github.svg" width="30%" alt="GitHub" /></a>
+</p>
+
+<p align="center">
+  Email: <a href="mailto:minhdung15072000@gmail.com">minhdung15072000@gmail.com</a>
 </p>
