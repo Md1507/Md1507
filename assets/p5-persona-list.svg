@@ -23,7 +23,7 @@
     <text x="726" y="83" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="20" letter-spacing="1.5" fill="#FFFFFF">STATUS: Md1507</text>
 
     <text x="626" y="132" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="15" fill="#00E5FF">REPOS</text>
-    <text x="826" y="132" text-anchor="end" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="28" fill="#FFFFFF">3</text>
+    <text x="826" y="132" text-anchor="end" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="28" fill="#FFFFFF">4</text>
     <line x1="626" y1="146" x2="826" y2="146" stroke="#525252" stroke-width="2"/>
 
     <text x="626" y="182" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="15" fill="#00E5FF">STARS</text>

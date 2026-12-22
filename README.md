@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <img src="./assets/p5-contributions.svg" width="100%" alt="52-Week Contribution Calendar — Persona 5 Royal Style" />
+</p>
+
+<p align="center">
   <a href="https://www.linkedin.com/in/md15072005/">
     <img src="./assets/p5-footer-menu.svg" width="100%" alt="Contact and links — LinkedIn, Email, GitHub" />
   </a>

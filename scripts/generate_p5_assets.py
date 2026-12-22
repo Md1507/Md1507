@@ -13,6 +13,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import urllib.error
 import urllib.request
 
@@ -666,22 +667,210 @@ def build_footer_svg(stats: dict) -> str:
 '''
 
 
+def fetch_contributions() -> dict:
+    """Fetch public GitHub contribution calendar without requiring a PAT."""
+    fallback = {
+        "total": None,
+        "days": [],
+        "current_streak": 0,
+        "longest_streak": 0,
+        "source": "offline",
+    }
+    if os.environ.get("P5_OFFLINE") == "1":
+        return fallback
+
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{USERNAME}/contributions",
+            headers={"User-Agent": f"{USERNAME}-p5-profile-generator"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            page = resp.read().decode("utf-8")
+
+        raw_days = re.findall(
+            r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', page
+        )
+        if not raw_days:
+            return fallback
+
+        # GitHub returns cells row-major (weekday first); sort chronologically.
+        days = sorted(
+            ((dt.date.fromisoformat(d), int(lvl)) for d, lvl in raw_days),
+            key=lambda item: item[0],
+        )
+
+        heading = re.findall(r"(\d[\d,]*)\s+contributions?\s+in the last year", page)
+        total = int(heading[0].replace(",", "")) if heading else sum(1 for _, lvl in days if lvl > 0)
+
+        # Compute longest and current streaks from real active days (level > 0)
+        longest = 0
+        run = 0
+        for _, lvl in days:
+            if lvl > 0:
+                run += 1
+                if run > longest:
+                    longest = run
+            else:
+                run = 0
+
+        current = 0
+        # Allow today (last cell) to be 0 if user hasn't committed yet today
+        idx = len(days) - 1
+        if idx >= 0 and days[idx][1] == 0:
+            idx -= 1
+        while idx >= 0 and days[idx][1] > 0:
+            current += 1
+            idx -= 1
+
+        return {
+            "total": total,
+            "days": days,
+            "current_streak": current,
+            "longest_streak": longest,
+            "source": "github-html",
+        }
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        return fallback
+
+
+def build_contributions_svg(now: dt.datetime, contrib: dict) -> str:
+    """In-Game Calendar motif: 52-week Persona 5 Royal contribution grid."""
+    level_colors = {
+        0: "#1F1F1F",
+        1: "#5C0008",
+        2: "#B8000E",
+        3: P5_RED,
+        4: P5_WHITE,
+    }
+
+    days: list[tuple[dt.date, int]] = contrib.get("days") or []
+    total_str = str(contrib["total"]) if contrib.get("total") is not None else "—"
+    cur_str = f"{contrib['current_streak']}d" if contrib.get("source") != "offline" else "—"
+    max_str = f"{contrib['longest_streak']}d" if contrib.get("source") != "offline" else "—"
+
+    cell = 12
+    gap = 3
+    step = cell + gap
+    grid_x = 42
+    grid_y = 92
+
+    cells_svg: list[str] = []
+    month_labels: list[str] = []
+
+    if days:
+        # Align the first column to Sunday (GitHub calendar weekday: Sun=0..Sat=6)
+        def sun_weekday(d: dt.date) -> int:
+            return (d.weekday() + 1) % 7
+
+        first_date = days[0][0]
+        start_offset = sun_weekday(first_date)
+        prev_month = None
+        last_label_col = -99
+
+        for day_date, lvl in days:
+            delta = (day_date - first_date).days + start_offset
+            col = delta // 7
+            row = delta % 7
+            if col >= 53:
+                continue
+            x = grid_x + col * step
+            y = grid_y + row * step
+            fill = level_colors.get(lvl, level_colors[0])
+            cells_svg.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{fill}"/>'
+            )
+            if day_date.day <= 7 and day_date.month != prev_month and col - last_label_col >= 3:
+                month_labels.append(
+                    f'<text x="{x}" y="{grid_y - 8}" font-family="{FONT_DISPLAY}" '
+                    f'font-size="10" letter-spacing="0.5" fill="{P5_GRAY}">{day_date.strftime("%b").upper()}</text>'
+                )
+                prev_month = day_date.month
+                last_label_col = col
+    else:
+        cells_svg.append(
+            f'<text x="450" y="{grid_y + 58}" text-anchor="middle" font-family="{FONT_DISPLAY}" '
+            f'font-size="18" fill="{P5_GRAY}">OFFLINE — RUN WORKFLOW TO SYNC LIVE CONTRIBUTIONS</text>'
+        )
+
+    day_labels = "".join(
+        f'<text x="{grid_x - 8}" y="{grid_y + row * step + 10}" text-anchor="end" '
+        f'font-family="{FONT_DISPLAY}" font-size="9" fill="{P5_GRAY}">{lbl}</text>'
+        for row, lbl in ((1, "MON"), (3, "WED"), (5, "FRI"))
+    )
+
+    legend_x = 690
+    legend_y = 216
+    legend_rects = "".join(
+        f'<rect x="{legend_x + 36 + i * 16}" y="{legend_y - 10}" width="12" height="12" fill="{level_colors[i]}"/>'
+        for i in range(5)
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="100%" role="img" aria-label="Persona 5 Royal styled 52-week GitHub contribution calendar for {esc(USERNAME)}">
+  <rect width="900" height="248" fill="{P5_BLACK}"/>
+  <polygon points="0,0 210,0 90,248 0,248" fill="{P5_RED}" opacity="0.88"/>
+  <polygon points="730,248 900,150 900,248" fill="{P5_DARK_RED}" opacity="0.5"/>
+
+  <!-- Section header (Calendar motif) -->
+  <g transform="rotate(-4 162 34)">
+    <rect x="22" y="12" width="286" height="40" fill="{P5_WHITE}"/>
+    <rect x="27" y="16" width="276" height="32" fill="{P5_BLACK}"/>
+    <text x="165" y="40" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="21" letter-spacing="1.2" fill="{P5_WHITE}">CaLeNDaR: CoNTRiBuTioNS</text>
+  </g>
+
+  <!-- Right live stat chips -->
+  <g transform="rotate(-2 480 34)">
+    <rect x="380" y="14" width="154" height="36" fill="{P5_RED}" stroke="{P5_WHITE}" stroke-width="2.5"/>
+    <text x="394" y="37" font-family="{FONT_DISPLAY}" font-size="11" fill="{P5_WHITE}">1Y TOTAL</text>
+    <text x="522" y="39" text-anchor="end" font-family="{FONT_DISPLAY}" font-size="20" fill="{P5_WHITE}">{esc(total_str)}</text>
+  </g>
+  <g transform="rotate(-2 644 34)">
+    <rect x="546" y="14" width="154" height="36" fill="{P5_BLACK}" stroke="{P5_CYAN}" stroke-width="2.5"/>
+    <text x="560" y="37" font-family="{FONT_DISPLAY}" font-size="11" fill="{P5_CYAN}">STREAK</text>
+    <text x="688" y="39" text-anchor="end" font-family="{FONT_DISPLAY}" font-size="20" fill="{P5_WHITE}">{esc(cur_str)}</text>
+  </g>
+  <g transform="rotate(-2 806 34)">
+    <rect x="712" y="14" width="158" height="36" fill="{P5_WHITE}" stroke="{P5_BLACK}" stroke-width="2.5"/>
+    <text x="726" y="37" font-family="{FONT_DISPLAY}" font-size="11" fill="{P5_BLACK}">LONGEST</text>
+    <text x="858" y="39" text-anchor="end" font-family="{FONT_DISPLAY}" font-size="20" fill="{P5_RED}">{esc(max_str)}</text>
+  </g>
+
+  <!-- Main skewed calendar card -->
+  <g transform="skewX(-1.5)">
+    <rect x="18" y="64" width="862" height="164" fill="{P5_WHITE}"/>
+    <rect x="24" y="70" width="850" height="152" fill="{P5_INK}"/>
+    {"".join(month_labels)}
+    {day_labels}
+    {"".join(cells_svg)}
+    <text x="42" y="{legend_y}" font-family="{FONT_BODY}" font-size="10.5" font-weight="700" fill="{P5_GRAY}">SYNC {esc(now.strftime("%Y-%m-%d"))}  •  {esc(contrib.get("source", "offline").upper())}</text>
+    <text x="{legend_x}" y="{legend_y}" font-family="{FONT_DISPLAY}" font-size="10" fill="{P5_GRAY}">LESS</text>
+    {legend_rects}
+    <text x="{legend_x + 120}" y="{legend_y}" font-family="{FONT_DISPLAY}" font-size="10" fill="{P5_WHITE}">MORE</text>
+  </g>
+</svg>
+'''
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     now = vietnam_now()
     stats = fetch_github_stats()
+    contrib = fetch_contributions()
 
     outputs = {
         "p5-header.svg": build_header_svg(now, stats),
         "p5-about-im.svg": build_about_im_svg(now, stats),
         "p5-save-slots.svg": build_save_slots_svg(stats),
         "p5-persona-list.svg": build_persona_list_svg(now, stats),
+        "p5-contributions.svg": build_contributions_svg(now, contrib),
         "p5-footer-menu.svg": build_footer_svg(stats),
     }
     for name, content in outputs.items():
         (ASSETS_DIR / name).write_text(content, encoding="utf-8")
 
-    print(f"Generated {len(outputs)} SVGs in {ASSETS_DIR} (source={stats['source']}, date={now.strftime('%Y-%m-%d')})")
+    print(
+        f"Generated {len(outputs)} SVGs in {ASSETS_DIR} "
+        f"(api={stats['source']}, contrib={contrib['source']}, total={contrib['total']}, date={now.strftime('%Y-%m-%d')})"
+    )
 
 
 if __name__ == "__main__":
