@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 112" width="100%" role="img" aria-label="Footer navigation chips in Persona 5 Royal style">
+  <rect width="900" height="112" fill="#000000"/>
+  <polygon points="0,0 164,0 218,112 0,112" fill="#E60012"/>
+  <line x1="164" y1="0" x2="218" y2="112" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Left star emblem -->
+  <polygon points="163.7,41.2 136.1,61.9 146.2,94.8 118.0,75.0 89.8,94.8 99.9,61.9 72.3,41.2 106.8,40.6 118.0,8.0 129.2,40.6" fill="#000000" stroke="#FFFFFF" stroke-width="3"/>
+  <polygon points="142.7,48.0 127.5,59.1 133.3,77.0 118.0,66.0 102.7,77.0 108.5,59.1 93.3,48.0 112.1,47.9 118.0,30.0 123.9,47.9" fill="#FFFFFF"/>
+
+  <!-- Gold coin accent (P 430 motif) -->
+  <circle cx="242" cy="56" r="17" fill="#FFD600" stroke="#000000" stroke-width="3"/>
+  <text x="242" y="61" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="14" fill="#000000">0</text>
+
+  <!-- Angled action chips -->
+  <g transform="rotate(-4 378 56)">
+    <rect x="286" y="34" width="184" height="44" fill="#E60012" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="378" y="62" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="16" letter-spacing="0.8" fill="#FFFFFF">LINKEDIN</text>
+  </g>
+  <g transform="rotate(-4 574 56)">
+    <rect x="488" y="34" width="172" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="574" y="62" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="17" letter-spacing="0.5" fill="#000000">EMAIL CONTACT</text>
+  </g>
+  <g transform="rotate(-4 768 56)">
+    <rect x="684" y="34" width="168" height="44" fill="#000000" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="768" y="62" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="17" letter-spacing="0.8" fill="#00E5FF">GITHUB</text>
+  </g>
+</svg>

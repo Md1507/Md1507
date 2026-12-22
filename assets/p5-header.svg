@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="100%" role="img" aria-label="Persona 5 Royal styled header for Nguyen Minh Dung (Md1507)">
+  <defs>
+    <pattern id="p5dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="3" cy="3" r="2.2" fill="#B8000E" opacity="0.55"/>
+    </pattern>
+    <clipPath id="rightPanel">
+      <polygon points="620,0 900,0 900,310 560,310"/>
+    </clipPath>
+  </defs>
+  <style>
+    .spin { transform-origin: 790px 90px; animation: spinSlow 24s linear infinite; }
+    .pulse { animation: pulseCyan 1.6s ease-in-out infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulseCyan { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @media (prefers-reduced-motion: reduce) { .spin, .pulse { animation: none; } }
+  </style>
+
+  <!-- Crimson ground + halftone -->
+  <rect width="900" height="310" fill="#E60012"/>
+  <rect width="900" height="310" fill="url(#p5dots)"/>
+
+  <!-- Dynamic black diagonal slashes -->
+  <polygon points="0,248 590,192 560,310 0,310" fill="#000000"/>
+  <polygon points="0,240 595,182 592,194 0,252" fill="#FFFFFF"/>
+  <polygon points="240,0 325,0 140,310 85,310" fill="#B8000E" opacity="0.45"/>
+
+  <!-- Right starburst comic panel (Menu: System motif) -->
+  <g clip-path="url(#rightPanel)">
+    <rect x="550" y="0" width="360" height="310" fill="#FFFFFF"/>
+    <g class="spin">
+      <polygon points="902.2,53.5 833.7,104.2 859.4,185.5 790.0,136.0 720.6,185.5 746.3,104.2 677.8,53.5 763.0,52.8 790.0,-28.0 817.0,52.8" fill="#000000"/>
+      <polygon points="868.0,64.7 820.4,99.9 838.2,156.3 790.0,122.0 741.8,156.3 759.6,99.9 712.0,64.7 771.2,64.1 790.0,8.0 808.8,64.1" fill="#FFFFFF"/>
+      <polygon points="835.7,75.2 809.0,96.2 818.2,128.8 790.0,110.0 761.8,128.8 771.0,96.2 744.3,75.2 778.2,73.8 790.0,42.0 801.8,73.8" fill="#000000"/>
+    </g>
+    <polygon points="732.8,243.2 694.1,247.6 685.6,285.7 669.5,250.2 630.7,254.0 659.5,227.6 643.9,191.9 677.8,211.1 707.0,185.2 699.2,223.5" fill="#000000" opacity="0.9"/>
+    <polygon points="620,175 900,118 900,152 608,210" fill="#000000"/>
+    <polygon points="635,248 900,205 900,236 620,278" fill="#E60012"/>
+    <!-- Stylized panel badge -->
+    <g transform="rotate(-7 748 160)">
+      <rect x="652" y="136" width="206" height="44" fill="#000000" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="755" y="165" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="1" fill="#FFFFFF">MENU: PRoFiLe</text>
+    </g>
+    <g transform="rotate(-4 756 218)">
+      <rect x="676" y="198" width="156" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+      <text x="754" y="219" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="14" letter-spacing="1" fill="#000000">3 PUBLIC REPOS</text>
+    </g>
+  </g>
+  <!-- Slash separator -->
+  <polygon points="614,0 628,0 568,310 554,310" fill="#000000"/>
+  <polygon points="610,0 615,0 555,310 550,310" fill="#FFFFFF"/>
+
+  <!-- Left identity block -->
+  <polygon points="135.6,58.3 124.4,64.8 127.0,77.6 117.3,69.0 106.0,75.4 111.2,63.5 101.6,54.7 114.5,55.9 119.9,44.1 122.7,56.8" fill="#FFFFFF"/>
+  <g transform="rotate(-3 185 88)">
+    <rect x="34" y="42" width="302" height="58" fill="#FFFFFF"/>
+    <rect x="40" y="48" width="290" height="46" fill="#000000"/>
+    <text x="185" y="81" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="28" letter-spacing="1.5" fill="#FFFFFF">NGUYEN MINH DUNG</text>
+  </g>
+
+  <!-- Ransom-note handle -->
+  <g transform="rotate(4 60.3 151.3)"><rect x="43.0" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="60.3" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="39" font-weight="900" fill="#FFFFFF">M</text></g><g transform="rotate(-3 92.8 151.3)"><rect x="75.6" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="92.8" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="42" font-weight="900" fill="#FFFFFF">d</text></g><g transform="rotate(6 125.4 151.3)"><rect x="108.1" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="125.4" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="40" font-weight="900" fill="#FFFFFF">1</text></g><g transform="rotate(-4 158.0 151.3)"><rect x="140.7" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="158.0" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="45" font-weight="900" fill="#FFFFFF">5</text></g><g transform="rotate(3 190.5 151.3)"><rect x="173.2" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="190.5" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">0</text></g><g transform="rotate(-6 223.1 151.3)"><rect x="205.8" y="128.0" width="34.6" height="48.0" fill="#000000"/><text x="223.1" y="166.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="44" font-weight="900" fill="#FFFFFF">7</text></g>
+
+  <!-- Role tagline -->
+  <g transform="rotate(-2 200 218)">
+    <rect x="44" y="194" width="298" height="34" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="193" y="217" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#000000">Fullstack developer  |  Hanoi, Vietnam</text>
+  </g>
+
+  <!-- Bottom crisp status strip -->
+  <text x="48" y="274" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Software Engineering  •  Hanoi, Vietnam</text>
+  <text x="48" y="295" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#00E5FF">C# .NET  /  JAVA SPRING BOOT  /  GO  /  AI-ASSISTED QA</text>
+
+  <!-- Center tilted command menu -->
+  <g transform="rotate(-4.0 454 92)"><polygon points="366,73 542,68 538,107 370,110" fill="#000000" stroke="#000000" stroke-width="0"/><text x="454" y="99" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="1.5" fill="#FFFFFF">ABOUT</text></g><polygon points="346,136 328,126 328,146" fill="#00E5FF" class="pulse"/><polygon points="534,136 552,126 552,146" fill="#00E5FF" class="pulse"/><g transform="rotate(-2.5 440 138)"><polygon points="352,119 528,114 524,153 356,156" fill="#E60012" stroke="#FFFFFF" stroke-width="3"/><text x="440" y="145" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="1.5" fill="#FFFFFF">PRoJeCTS</text></g><g transform="rotate(-1.0 426 184)"><polygon points="338,165 514,160 510,199 342,202" fill="#000000" stroke="#000000" stroke-width="0"/><text x="426" y="191" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="1.5" fill="#FFFFFF">SKiLLS</text></g><g transform="rotate(0.5 412 230)"><polygon points="324,211 500,206 496,245 328,248" fill="#000000" stroke="#000000" stroke-width="0"/><text x="412" y="237" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="1.5" fill="#FFFFFF">ConTaCT</text></g>
+
+  <!-- Subtle outer frame -->
+  <rect x="0" y="0" width="900" height="310" fill="none" stroke="#000000" stroke-width="8"/>
+</svg>
