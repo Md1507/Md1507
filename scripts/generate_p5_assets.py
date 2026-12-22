@@ -304,7 +304,7 @@ def build_header_svg(stats: dict) -> str:
   </g>
 
   <text x="48" y="246" font-family="{FONT_BODY}" font-size="13.5" font-weight="700" fill="{P5_WHITE}">Software Engineering  •  Hanoi University</text>
-  <text x="48" y="266" font-family="{FONT_BODY}" font-size="12" font-weight="700" fill="{P5_CYAN}">C# .NET  /  JAVA SPRING BOOT  /  GO  /  AI-ASSISTED QA</text>
+  <text x="48" y="266" font-family="{FONT_BODY}" font-size="12" font-weight="700" fill="{P5_CYAN}">C# .NET  /  JAVA SPRING BOOT  /  GO  /  AI-ASSISTED </text>
 
   <rect x="0" y="0" width="900" height="280" fill="none" stroke="{P5_BLACK}" stroke-width="8"/>
 </svg>

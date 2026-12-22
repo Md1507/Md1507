@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="212" role="img" aria-label="Jump to SKiLLS">
+  <rect width="220" height="50" fill="#000000"/>
+  <g transform="rotate(-3 110 25)">
+    <polygon points="26,8 194,5 190,42 30,45" fill="#000000" stroke="#E60012" stroke-width="3"/>
+    <text x="110" y="32" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="20" letter-spacing="1.2" fill="#FFFFFF">SKiLLS</text>
+  </g>
+  
+</svg>

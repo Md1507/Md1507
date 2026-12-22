@@ -5,12 +5,10 @@
     @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
   </style>
 
-  <!-- Dark background slash -->
   <rect width="900" height="336" fill="#111111"/>
   <polygon points="0,0 245,0 135,336 0,336" fill="#000000"/>
   <polygon points="690,0 900,0 900,336 620,336" fill="#000000"/>
 
-  <!-- Top-left calendar badge (2/2 THURSDAY Afternoon motif) -->
   <g transform="rotate(-7 108 66)">
     <text x="28" y="68" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="48" fill="#FFFFFF" stroke="#000000" stroke-width="6" paint-order="stroke">12/22</text>
     <rect x="28" y="76" width="150" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
@@ -19,45 +17,37 @@
     <text x="103" y="117" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Evening</text>
   </g>
 
-  <!-- Tilted Phone IM Frame -->
   <g transform="rotate(-2.0 495 168)">
-    <!-- Thick white cutout outer border + black inner border -->
     <polygon points="196,12 802,18 776,322 182,312" fill="#FFFFFF"/>
     <polygon points="205,20 792,26 768,314 191,304" fill="#000000"/>
     <polygon points="213,28 784,34 760,306 199,296" fill="#E60012"/>
 
-    <!-- Top IM Header Strip -->
     <rect x="220" y="34" width="66" height="32" fill="#000000" stroke="#FFFFFF" stroke-width="2"/>
     <text x="253" y="57" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" fill="#FFFFFF">IM</text>
     <text x="304" y="56" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">About Me  —  Phantom Dev Log</text>
     <text x="748" y="56" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">SYNC 2026-12-22</text>
     <line x1="216" y1="74" x2="770" y2="78" stroke="#000000" stroke-width="4"/>
 
-    <!-- Question Bubble 1 -->
     <polygon points="232,92 410,88 402,126 238,128" fill="#FFFFFF"/>
     <polygon points="236,96 404,92 398,122 242,124" fill="#000000"/>
     <text x="258" y="115" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Who are you?</text>
 
-    <!-- Answer Bubble 1 (White w/ red left edge) -->
     <polygon points="274,136 756,140 744,198 264,194" fill="#000000"/>
     <polygon points="280,140 750,144 739,193 270,189" fill="#FFFFFF"/>
     <polygon points="280,140 290,140 280,189 270,189" fill="#E60012"/>
     <text x="304" y="162" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#000000">I'm Nguyễn Minh Dũng, a fourth-year student</text>
     <text x="304" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#525252">at Hanoi University.</text>
 
-    <!-- Question Bubble 2 -->
     <polygon points="230,206 426,202 418,238 236,240" fill="#FFFFFF"/>
     <polygon points="234,210 420,206 414,234 240,236" fill="#000000"/>
     <text x="254" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">What do you do?</text>
 
-    <!-- Answer Bubble 2 (Red reply bubble, 2 clean lines — generous right margin) -->
     <polygon points="306,242 746,244 736,298 298,296" fill="#000000"/>
     <polygon points="311,246 741,248 732,293 303,292" fill="#E60012"/>
     <text x="328" y="267" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">I build, design, and research things —</text>
     <text x="328" y="286" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">from models and games to whole projects.<tspan class="blink" fill="#00E5FF"> █</tspan></text>
   </g>
 
-  <!-- Right decorative label -->
   <g transform="rotate(6 838 250)">
     <rect x="790" y="232" width="96" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
     <text x="838" y="253" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="14" fill="#000000">IELTS 7.0</text>
