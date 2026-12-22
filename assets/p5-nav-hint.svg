@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 36" width="100%" role="img" aria-label="Select a section — click a button to jump">
+  <rect width="900" height="36" fill="#000000"/>
+  <polygon points="18,8 26,8 21,28 13,28" fill="#E60012"/>
+  <text x="36" y="25" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="18" letter-spacing="1.5" fill="#FFFFFF">SELECT A SECTION</text>
+  <line x1="246" y1="19" x2="610" y2="19" stroke="#E60012" stroke-width="2"/>
+  <text x="878" y="24" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#00E5FF">CLICK A BUTTON TO JUMP</text>
+</svg>

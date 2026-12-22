@@ -43,6 +43,15 @@ P5_GOLD = "#FFD600"
 FONT_DISPLAY = "Impact, 'Arial Black', 'Segoe UI Black', sans-serif"
 FONT_BODY = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
+LINK_MOTION_STYLE = '''<style>
+    .link-arrow { animation: linkNudge 2.8s ease-in-out infinite; }
+    @keyframes linkNudge {
+      0%, 70%, 100% { transform: translateX(0); }
+      35% { transform: translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .link-arrow { animation: none; } }
+  </style>'''
+
 
 def esc(value: str) -> str:
     return html.escape(str(value), quote=True)
@@ -311,24 +320,27 @@ def build_header_svg(stats: dict) -> str:
 '''
 
 
-def build_nav_button_svg(label: str, active: bool = False) -> str:
-    """Individual clickable navigation chip for the README anchor strip."""
-    bg = P5_RED if active else P5_BLACK
-    border = P5_WHITE if active else P5_RED
-    fg = P5_WHITE
-    arrows = (
-        f'<polygon points="24,25 12,18 12,32" fill="{P5_CYAN}"/>'
-        f'<polygon points="196,25 208,18 208,32" fill="{P5_CYAN}"/>'
-        if active
-        else ""
-    )
+def build_nav_hint_svg() -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 36" width="100%" role="img" aria-label="Select a section — click a button to jump">
+  <rect width="900" height="36" fill="{P5_BLACK}"/>
+  <polygon points="18,8 26,8 21,28 13,28" fill="{P5_RED}"/>
+  <text x="36" y="25" font-family="{FONT_DISPLAY}" font-size="18" letter-spacing="1.5" fill="{P5_WHITE}">SELECT A SECTION</text>
+  <line x1="246" y1="19" x2="610" y2="19" stroke="{P5_RED}" stroke-width="2"/>
+  <text x="878" y="24" text-anchor="end" font-family="{FONT_BODY}" font-size="12" font-weight="700" fill="{P5_CYAN}">CLICK A BUTTON TO JUMP</text>
+</svg>
+'''
+
+
+def build_nav_button_svg(label: str) -> str:
+    """Navigation links have equal styling; images cannot track the current section."""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="212" role="img" aria-label="Jump to {esc(label)}">
+  {LINK_MOTION_STYLE}
   <rect width="220" height="50" fill="{P5_BLACK}"/>
   <g transform="rotate(-3 110 25)">
-    <polygon points="26,8 194,5 190,42 30,45" fill="{bg}" stroke="{border}" stroke-width="3"/>
-    <text x="110" y="32" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="20" letter-spacing="1.2" fill="{fg}">{esc(label)}</text>
+    <polygon points="20,8 190,5 186,42 24,45" fill="{P5_BLACK}" stroke="{P5_RED}" stroke-width="3"/>
+    <text x="106" y="32" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="20" letter-spacing="1.2" fill="{P5_WHITE}">{esc(label)}</text>
   </g>
-  {arrows}
+  <polygon class="link-arrow" points="200,19 209,25 200,31" fill="{P5_CYAN}"/>
 </svg>
 '''
 
@@ -417,61 +429,33 @@ def build_single_slot_svg(
     sub: str,
     meta: str,
     badge: str,
-    active: bool,
     x_off: int,
     rot: float,
     alt_bg: str,
 ) -> str:
-    """One clickable Save Slot SVG (zero overlap between sub and meta)."""
-    h = 84 if active else 68
-    vh = 112 if active else 94
-    y = 14 if active else 13
+    """Repository link with a project-type badge, without a fixed selected state."""
+    h, vh, y = 68, 116, 24
     x0 = 56 + x_off
-    x1 = 870 - (0 if active else 12)
-    bg = P5_RED if active else alt_bg
-    fg = P5_WHITE if active else P5_BLACK
-    sub_fg = "#FFE2E5" if active else P5_DIM_GRAY
-    badge_bg = P5_BLACK if active else P5_RED
-    badge_fg = P5_GOLD if active else P5_WHITE
-
-    notches = ""
-    if active:
-        for ny in (y + 11, y + 35, y + 59):
-            notches += f'<rect x="{x0 + 8}" y="{ny}" width="10" height="14" fill="{P5_BLACK}"/>'
-
-    spark = ""
-    if active:
-        spark = (
-            f'<polygon points="{star_points(x1 - 24, y + 22, 18, 6, 4, 15)}" '
-            f'fill="{P5_WHITE}" class="spark"/>'
-        )
-
-    tab_x = x0 + (26 if active else 6)
+    x1 = 858
+    tab_x = x0 + 6
     text_x = tab_x + 86
-    title_y = y + (35 if active else 29)
-    sub_y = y + (61 if active else 50)
-    meta_y = y + (61 if active else 50)
+    title_y, sub_y, meta_y = y + 29, y + 50, y + 50
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {vh}" width="100%" role="img" aria-label="Open {esc(title)} on GitHub">
-  <style>
-    .spark {{ transform-origin: {x1 - 24}px {y + 22}px; animation: twinkle 2.2s ease-in-out infinite; }}
-    @keyframes twinkle {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.45; transform: scale(0.8); }} }}
-    @media (prefers-reduced-motion: reduce) {{ .spark {{ animation: none; }} }}
-  </style>
+  {LINK_MOTION_STYLE}
   <rect width="900" height="{vh}" fill="{P5_BLACK}"/>
   <polygon points="0,0 130,0 155,{vh} 0,{vh}" fill="{P5_DARK_RED}" opacity="0.28"/>
   <g transform="rotate({rot:.1f} {(x0 + x1) / 2:.1f} {y + h / 2:.1f})">
     <polygon points="{x0 - 6},{y - 5} {x1 + 6},{y - 8} {x1},{y + h + 6} {x0 - 10},{y + h + 4}" fill="{P5_BLACK}"/>
-    <polygon points="{x0},{y} {x1},{y - 3} {x1 - 6},{y + h} {x0 - 2},{y + h - 1}" fill="{bg}"/>
-    {notches}
-    <rect x="{tab_x}" y="{y + (12 if active else 5)}" width="72" height="{h - (24 if active else 10)}" fill="{P5_BLACK}"/>
-    <text x="{tab_x + 36}" y="{y + h / 2 + 7:.1f}" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="{22 if active else 19}" fill="{P5_WHITE}">{esc(no)}</text>
-    <text x="{text_x}" y="{title_y}" font-family="{FONT_DISPLAY}" font-size="{27 if active else 22}" letter-spacing="0.6" fill="{fg}">{esc(title)}</text>
-    <text x="{text_x}" y="{sub_y}" font-family="{FONT_BODY}" font-size="12.5" font-weight="700" fill="{sub_fg}">{esc(sub)}</text>
-    <rect x="{x1 - 150}" y="{y + (12 if active else 8)}" width="104" height="22" fill="{badge_bg}"/>
-    <text x="{x1 - 98}" y="{y + (28 if active else 24)}" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="12" letter-spacing="1" fill="{badge_fg}">{esc(badge)}</text>
-    <text x="{x1 - 46}" y="{meta_y}" text-anchor="end" font-family="{FONT_BODY}" font-size="11" font-weight="800" fill="{fg}">{esc(meta)}</text>
-    {spark}
+    <polygon points="{x0},{y} {x1},{y - 3} {x1 - 6},{y + h} {x0 - 2},{y + h - 1}" fill="{alt_bg}"/>
+    <rect x="{tab_x}" y="{y + 5}" width="72" height="{h - 10}" fill="{P5_BLACK}"/>
+    <text x="{tab_x + 36}" y="{y + h / 2 + 7:.1f}" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="19" fill="{P5_WHITE}">{esc(no)}</text>
+    <text x="{text_x}" y="{title_y}" font-family="{FONT_DISPLAY}" font-size="22" letter-spacing="0.6" fill="{P5_BLACK}">{esc(title)}</text>
+    <text x="{text_x}" y="{sub_y}" font-family="{FONT_BODY}" font-size="12.5" font-weight="700" fill="{P5_DIM_GRAY}">{esc(sub)}</text>
+    <rect x="{x1 - 150}" y="{y + 8}" width="104" height="22" fill="{P5_RED}"/>
+    <text x="{x1 - 98}" y="{y + 24}" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="12" letter-spacing="1" fill="{P5_WHITE}">{esc(badge)}</text>
+    <text x="{x1 - 46}" y="{meta_y}" text-anchor="end" font-family="{FONT_BODY}" font-size="11" font-weight="800" fill="{P5_BLACK}">{esc(meta)}</text>
+    <polygon class="link-arrow" points="{x1 - 29},{y + 25} {x1 - 16},{y + 34} {x1 - 29},{y + 43}" fill="{P5_CYAN}" stroke="{P5_BLACK}" stroke-width="1.5"/>
   </g>
 </svg>
 '''
@@ -676,8 +660,9 @@ def main() -> None:
 
     outputs = {
         "p5-header.svg": build_header_svg(stats),
+        "p5-nav-hint.svg": build_nav_hint_svg(),
         "p5-nav-about.svg": build_nav_button_svg("ABOUT"),
-        "p5-nav-projects.svg": build_nav_button_svg("PRoJeCTS", active=True),
+        "p5-nav-projects.svg": build_nav_button_svg("PRoJeCTS"),
         "p5-nav-skills.svg": build_nav_button_svg("SKiLLS"),
         "p5-nav-contact.svg": build_nav_button_svg("ConTaCT"),
         "p5-about-im.svg": build_about_im_svg(now),
@@ -687,11 +672,10 @@ def main() -> None:
             "taxxManager",
             "Income tax web app — estimates & strict validation.",
             slot_meta("md1507/taxxmanager", "C# / .NET"),
-            "ACTIVE",
-            True,
+            "PERSONAL",
             0,
             -2.4,
-            P5_RED,
+            P5_WHITE,
         ),
         "p5-slot-2.svg": build_single_slot_svg(
             "No.2",
@@ -699,7 +683,6 @@ def main() -> None:
             "Admin/Client REST backend & Postman QA.",
             slot_meta("leekiri06/minimal_clothes_shop", "JAVA / SPRING"),
             "GROUP",
-            False,
             26,
             -2.0,
             P5_WHITE,
@@ -710,7 +693,6 @@ def main() -> None:
             "ASFPC, but with Go — APIs & cron pipeline.",
             slot_meta("qxbao/asfpc-go", "GO"),
             "GROUP",
-            False,
             48,
             -1.6,
             "#EFEFEF",

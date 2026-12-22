@@ -1,22 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 94" width="100%" role="img" aria-label="Open minimal_clothes_shop on GitHub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 116" width="100%" role="img" aria-label="Open minimal_clothes_shop on GitHub">
   <style>
-    .spark { transform-origin: 834px 35px; animation: twinkle 2.2s ease-in-out infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
-    @media (prefers-reduced-motion: reduce) { .spark { animation: none; } }
+    .link-arrow { animation: linkNudge 2.8s ease-in-out infinite; }
+    @keyframes linkNudge {
+      0%, 70%, 100% { transform: translateX(0); }
+      35% { transform: translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .link-arrow { animation: none; } }
   </style>
-  <rect width="900" height="94" fill="#000000"/>
-  <polygon points="0,0 130,0 155,94 0,94" fill="#B8000E" opacity="0.28"/>
-  <g transform="rotate(-2.0 470.0 47.0)">
-    <polygon points="76,8 864,5 858,87 72,85" fill="#000000"/>
-    <polygon points="82,13 858,10 852,81 80,80" fill="#FFFFFF"/>
-    
-    <rect x="88" y="18" width="72" height="58" fill="#000000"/>
-    <text x="124" y="54.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="19" fill="#FFFFFF">No.2</text>
-    <text x="174" y="42" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="0.6" fill="#000000">minimal_clothes_shop</text>
-    <text x="174" y="63" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#525252">Admin/Client REST backend &amp; Postman QA.</text>
-    <rect x="708" y="21" width="104" height="22" fill="#E60012"/>
-    <text x="760" y="37" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="12" letter-spacing="1" fill="#FFFFFF">GROUP</text>
-    <text x="812" y="63" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="800" fill="#000000">JAVA / SPRING  •  PUSHED 2026-04-20  •  ★ 2</text>
-    
+  <rect width="900" height="116" fill="#000000"/>
+  <polygon points="0,0 130,0 155,116 0,116" fill="#B8000E" opacity="0.28"/>
+  <g transform="rotate(-2.0 470.0 58.0)">
+    <polygon points="76,19 864,16 858,98 72,96" fill="#000000"/>
+    <polygon points="82,24 858,21 852,92 80,91" fill="#FFFFFF"/>
+    <rect x="88" y="29" width="72" height="58" fill="#000000"/>
+    <text x="124" y="65.0" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="19" fill="#FFFFFF">No.2</text>
+    <text x="174" y="53" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" letter-spacing="0.6" fill="#000000">minimal_clothes_shop</text>
+    <text x="174" y="74" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#525252">Admin/Client REST backend &amp; Postman QA.</text>
+    <rect x="708" y="32" width="104" height="22" fill="#E60012"/>
+    <text x="760" y="48" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="12" letter-spacing="1" fill="#FFFFFF">GROUP</text>
+    <text x="812" y="74" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="800" fill="#000000">JAVA / SPRING  •  PUSHED 2026-04-20  •  ★ 2</text>
+    <polygon class="link-arrow" points="829,49 842,58 829,67" fill="#00E5FF" stroke="#000000" stroke-width="1.5"/>
   </g>
 </svg>
