@@ -10,9 +10,9 @@
   <polygon points="690,0 900,0 900,336 620,336" fill="#000000"/>
 
   <g transform="rotate(-7 108 66)">
-    <text x="28" y="68" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="48" fill="#FFFFFF" stroke="#000000" stroke-width="6" paint-order="stroke">12/25</text>
+    <text x="28" y="68" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="48" fill="#FFFFFF" stroke="#000000" stroke-width="6" paint-order="stroke">12/26</text>
     <rect x="28" y="76" width="150" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
-    <text x="103" y="93" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="14" letter-spacing="1" fill="#000000">FRIDAY</text>
+    <text x="103" y="93" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="14" letter-spacing="1" fill="#000000">SATURDAY</text>
     <rect x="44" y="102" width="118" height="20" fill="#E60012" stroke="#000000" stroke-width="2"/>
     <text x="103" y="117" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Morning</text>
   </g>
@@ -25,7 +25,7 @@
     <rect x="220" y="34" width="66" height="32" fill="#000000" stroke="#FFFFFF" stroke-width="2"/>
     <text x="253" y="57" text-anchor="middle" font-family="Impact, 'Arial Black', 'Segoe UI Black', sans-serif" font-size="22" fill="#FFFFFF">IM</text>
     <text x="304" y="56" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">About Me  —  Phantom Dev Log</text>
-    <text x="748" y="56" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">SYNC 2026-12-25</text>
+    <text x="748" y="56" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">SYNC 2026-12-26</text>
     <line x1="216" y1="74" x2="770" y2="78" stroke="#000000" stroke-width="4"/>
 
     <polygon points="232,92 410,88 402,126 238,128" fill="#FFFFFF"/>
